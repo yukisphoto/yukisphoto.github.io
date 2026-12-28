@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Yuki.S Photo 見積・お問い合わせ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&display=swap">
+<style>
+:root{--ink:#1a1a1a;--sub:#444444;--accent:#2b6590;--tint:#eef4f9;--line:#1a1a1a}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+body{margin:0;background:#ffffff;color:var(--ink);font-family:'BIZ UDPGothic',sans-serif;font-size:16px;line-height:1.9}
+a{color:#1d4ed8}a:hover{color:#1e3a8a}
+select{height:auto;min-height:48px;padding-top:6px!important;padding-bottom:6px!important;line-height:1.6}
+#ms-n{font:inherit;font-size:16px;min-height:48px;box-sizing:border-box;width:100%;padding:10px 12px;border:2px solid var(--ink);background:#fff;color:inherit}
+</style>
+</head>
+<body>
+<div style="max-width:760px;margin:0 auto;padding:48px 24px 64px;box-sizing:border-box;display:flex;flex-direction:column;gap:40px">
+
+<header style="border-bottom:4px solid var(--accent);padding-bottom:20px">
+<p style="margin:0 0 8px;font-size:15px"><a href="index.html">← Yuki.S Photo トップページへ戻る</a></p>
+<h1 style="margin:0;font-size:36px;line-height:1.3;color:var(--accent)">見積・お問い合わせ</h1>
+<p style="margin:8px 0 0;color:var(--sub)">Yuki.S Photo。撮影の概算料金を計算し、そのままお問い合わせの文面を作れます。</p>
+</header>
+
+<style>
+.box{display:flex;flex-direction:column;gap:16px;padding:24px;background:var(--tint);border:3px solid var(--accent)}
+.box h2{margin:0;font-size:28px;line-height:1.4}
+.row{display:flex;flex-direction:column;gap:4px}
+[hidden]{display:none!important}
+.size{display:flex;flex-direction:column;gap:6px;padding:12px 0;border-top:1px solid var(--ink)}
+.size .name{font-weight:700}
+.size .inputs{display:flex;flex-wrap:wrap;gap:12px}
+.size .inputs label{display:flex;flex-direction:column;gap:2px;font-size:14px}
+.size input[type=number]{width:110px;font:inherit;padding:8px 10px;border:2px solid var(--ink);background:#ffffff;color:var(--ink);box-sizing:border-box;border-radius:0}
+.row label,.row legend{font-weight:700}
+fieldset{margin:0;padding:0;border:0;display:flex;flex-direction:column;gap:4px}
+input[type=text],input[type=email],input[type=tel],select,textarea{font:inherit;padding:10px 12px;border:2px solid var(--ink);background:#ffffff;color:var(--ink);box-sizing:border-box;width:100%;border-radius:0}
+textarea{line-height:1.7}
+.choice{display:flex;align-items:center;gap:8px;min-height:44px}
+.choice input{width:22px;height:22px;margin:0}
+.btn{font:inherit;font-weight:700;padding:12px 24px;min-height:44px;background:#17324d;color:#ffffff;border:0;cursor:pointer;text-decoration:none;display:inline-block}
+.btn:hover{background:#0f2438;color:#ffffff}
+.btn.accent{background:var(--accent)}
+.btn.accent:hover{background:#1f4d70;color:#ffffff}
+.total{font-size:32px;font-weight:700;color:var(--accent)}
+ul.lines{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:4px}
+ul.lines li{display:flex;justify-content:space-between;gap:16px}
+.note{font-size:14px;color:var(--sub);margin:0}
+</style>
+
+<section class="box" aria-labelledby="est-h">
+<h2 id="est-h">見積シミュレーター（撮影）</h2>
+
+<fieldset>
+<legend style="font-weight:700">撮影の種類</legend>
+<label class="choice" for="kind-portrait"><input type="radio" name="kind" id="kind-portrait" value="portrait" checked>ポートレート撮影（60分プラン）</label>
+<label class="choice" for="kind-stage"><input type="radio" name="kind" id="kind-stage" value="stage">ステージ・イベント撮影</label>
+</fieldset>
+
+<div class="row" id="hours-p-row">
+<label for="hours-p">撮影時間（休憩を除く）</label>
+<select id="hours-p">
+<option value="1" selected>1時間（60分プラン）</option><option value="2">2時間</option><option value="3">3時間</option><option value="4">4時間</option><option value="5">5時間</option><option value="6">6時間</option>
+</select>
+</div>
+
+<div class="row" id="hours-row" hidden>
+<label for="hours">撮影時間（休憩を除く）</label>
+<select id="hours">
+<option value="1">1時間</option><option value="2">2時間</option><option value="3">3時間</option><option value="4" selected>4時間</option>
+<option value="5">5時間</option><option value="6">6時間</option><option value="7">7時間</option><option value="8">8時間</option>
+<option value="9">9時間</option><option value="10">10時間</option><option value="11">11時間</option><option value="12">12時間</option>
+</select>
+</div>
+
+<div class="row">
+<label class="choice" for="sns"><input type="checkbox" id="sns">作例としてSNSなどへの掲載を許諾する（−2,000円）</label>
+</div>
+
+<div role="status" aria-live="polite" style="display:flex;flex-direction:column;gap:8px;border-top:2px solid var(--ink);padding-top:16px">
+<ul class="lines" id="lines"></ul>
+<div>概算の合計　<span class="total" id="total">0円</span></div>
+</div>
+<p class="note">価格は税込です。概算のため、実際の金額は、日時、場所、内容に応じてお見積もりします。交通費とスタジオ代は、別にいただきます。納品は、撮影日から2〜3週間です。</p>
+</section>
+
+<section class="box" aria-labelledby="pr-h">
+<h2 id="pr-h">見積シミュレーター（写真プリント）</h2>
+<p class="note">価格は税込です。額なしで、1枚あたりの料金です。1枚から印刷します。用紙は、マット、半光沢、光沢から選べ、料金は同じです。同じサイズが10枚以上で5％、30枚以上で10％、プリント料金を割り引きます。</p>
+
+<div class="size">
+<div class="name">L判（89×127mm）：150円</div>
+<div class="inputs"><label for="pr-L">プリント（枚）<input type="number" id="pr-L" min="0" max="999" value="0" inputmode="numeric"></label></div>
+</div>
+<div class="size">
+<div class="name">2L判（127×178mm）：300円</div>
+<div class="inputs"><label for="pr-2L">プリント（枚）<input type="number" id="pr-2L" min="0" max="999" value="0" inputmode="numeric"></label></div>
+</div>
+<div class="size">
+<div class="name">A4（210×297mm）：1,100円</div>
+<div class="inputs">
+<label for="pr-A4">プリント（枚）<input type="number" id="pr-A4" min="0" max="999" value="0" inputmode="numeric"></label>
+</div>
+</div>
+<div class="size">
+<div class="name">A3（297×420mm）：1,700円</div>
+<div class="inputs">
+<label for="pr-A3">プリント（枚）<input type="number" id="pr-A3" min="0" max="999" value="0" inputmode="numeric"></label>
+</div>
+</div>
+<div class="size">
+<div class="name">A3ノビ（329×483mm）：2,200円</div>
+<div class="inputs">
+<label for="pr-A3N">プリント（枚）<input type="number" id="pr-A3N" min="0" max="999" value="0" inputmode="numeric"></label>
+</div>
+</div>
+
+<div class="size">
+<div class="name">用紙の見本（L判の半分・89×64mm）：同じ写真1枚を、マット、半光沢、光沢で印刷した3枚セットで200円</div>
+<div class="inputs"><label for="pr-S">見本（写真の枚数＝セット数）<input type="number" id="pr-S" min="0" max="999" value="0" inputmode="numeric"></label></div>
+</div>
+
+<div role="status" aria-live="polite" style="display:flex;flex-direction:column;gap:8px;border-top:2px solid var(--ink);padding-top:16px">
+<ul class="lines" id="pr-lines"></ul>
+<div>概算の合計　<span class="total" id="pr-total">0円</span></div>
+</div>
+<p class="note" id="pr-note">送料は実費で、別にいただきます。額装は、ご相談ください。</p>
+</section>
+
+<section class="box" aria-labelledby="ms-h">
+<h2 id="ms-h">見積シミュレーター（名刺印刷）</h2>
+<p class="note">価格は税込です。白地に文字を中心とした片面印刷で、同じ内容の名刺1種類あたりの料金です。</p>
+<div class="row">
+<label for="ms-q">1種類あたりの枚数</label>
+<select id="ms-q">
+<option value="0" selected>選択してください</option>
+<option value="20">20枚：400円〜</option>
+<option value="40">40枚：700円〜</option>
+<option value="60">60枚：900円〜</option>
+<option value="80">80枚：1,050円〜</option>
+<option value="100">100枚：1,200円〜</option>
+<option value="200">200枚：2,000円〜</option>
+</select>
+</div>
+<div class="row"><label for="ms-n">種類の数（お名前や内容が違うごとに1種類）</label><input type="number" id="ms-n" min="1" max="99" value="1" inputmode="numeric"></div>
+<div role="status" aria-live="polite" style="display:flex;flex-direction:column;gap:8px;border-top:2px solid var(--ink);padding-top:16px">
+<ul class="lines" id="ms-lines"></ul>
+<div>概算の合計　<span class="total" id="ms-total">0円</span></div>
+</div>
+<p class="note">送料は実費で、別にいただきます。両面印刷、写真や色を多く使うデザイン、データの作成、200枚を超えるご注文は、ご相談ください。</p>
+</section>
+
+<section class="box" aria-labelledby="form-h">
+<h2 id="form-h">お問い合わせの文面</h2>
+
+<div class="row">
+<label for="type">ご依頼の種類</label>
+<select id="type">
+<option value="撮影" selected>撮影</option>
+<option value="印刷代行">印刷代行</option>
+<option value="写真プリント">写真プリント</option>
+<option value="名刺印刷">名刺印刷</option>
+<option value="その他">その他</option>
+</select>
+</div>
+<div class="row"><label for="name">お名前</label><input type="text" id="name" autocomplete="name"></div>
+<div class="row"><label for="email">メールアドレス</label><input type="email" id="email" autocomplete="email"></div>
+<div class="row"><label for="when">ご希望の日時・場所（任意）</label><input type="text" id="when"></div>
+<div class="row"><label for="budget">ご予算（任意）</label><input type="text" id="budget"></div>
+<div class="row"><label for="body">ご依頼の内容</label><textarea id="body" rows="6"></textarea></div>
+
+<div class="row">
+<label for="message">送信する文面（自動で作成されます）</label>
+<textarea id="message" rows="12" readonly></textarea>
+</div>
+
+<div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center">
+<button type="button" class="btn accent" id="copy">文面をコピー</button>
+<a class="btn" href="https://lin.ee/UvUcSHe">公式LINEを開く</a>
+<a class="btn" id="mail" href="mailto:sasaki.yuki.photo@gmail.com">メールで送る</a>
+<a class="btn" href="https://www.instagram.com/yuki_s_photo1/">Instagramを開く</a>
+</div>
+<p class="note" id="status" role="status" aria-live="polite"></p>
+<p style="margin:0">この画面からは、直接は送信されません。文面をコピーして、公式LINE、メール、InstagramのDMのいずれかでお送りください。</p>
+<p style="margin:0">写真や印刷用のデータは、ギガファイル便などのファイル転送サービスでお送りください。ダウンロード用のURLを、文面に添えてお知らせください。</p>
+<p style="margin:0">メールの宛先：sasaki.yuki.photo@gmail.com</p>
+</section>
+
+<footer class="note"><a href="index.html">トップページ（作例・料金・ご依頼の流れ）</a>　&copy; 2026 Yuki.S Photo</footer>
+</div>
+
+<script>
+(function(){
+  var g=function(i){return document.getElementById(i)};
+  var yen=function(n){return n.toLocaleString('ja-JP')+'円'};
+  var TO='sasaki.yuki.photo@gmail.com';
+  var est={lines:[],total:0};
+  var pest={lines:[],total:0};
+  var SIZES=[['L','L判',150],['2L','2L判',300],['A4','A4',1100],['A3','A3',1700],['A3N','A3ノビ',2200]];
+  function num(id){var e=g(id);if(!e){return 0;}var n=parseInt(e.value,10);return isFinite(n)&&n>0?Math.min(n,999):0;}
+
+  function calcPrint(){
+    var lines=[],total=0,bulk=false;
+    SIZES.forEach(function(s){
+      var q=num('pr-'+s[0]);
+      if(q>0){
+        var off=q>=30?10:q>=10?5:0;
+        var unit=Math.round(s[2]*(100-off)/100);
+        if(q>=100){bulk=true;}
+        lines.push([s[1]+'プリント '+q+'枚（1枚'+yen(unit)+(off?'、'+off+'％引き':'')+'）',q*unit]);
+      }
+    });
+    var sq=num('pr-S');
+    if(sq>0){lines.push(['用紙の見本（L判の半分・マット／半光沢／光沢の3枚セット） '+sq+'セット（1セット'+yen(200)+'）',sq*200]);}
+    lines.forEach(function(l){total+=l[1];});
+    pest={lines:lines,total:total};
+    var ul=g('pr-lines');ul.textContent='';
+    lines.forEach(function(l){
+      var li=document.createElement('li');
+      var a=document.createElement('span');a.textContent=l[0];
+      var b=document.createElement('span');b.textContent=yen(l[1]);
+      li.appendChild(a);li.appendChild(b);ul.appendChild(li);
+    });
+    g('pr-total').textContent=yen(total);
+    g('pr-note').textContent='送料は実費で、別にいただきます。額装は、ご相談ください。'+(bulk?'100枚以上のご注文は、個別にお見積もりします。表示は、10％引きで計算した参考の金額です。':'');
+  }
+
+  var MEISHI={20:400,40:700,60:900,80:1050,100:1200,200:2000};
+  var mest={line:'',total:0};
+  function calcMeishi(){
+    var q=parseInt(g('ms-q').value,10)||0,n=Math.min(Math.max(num('ms-n'),1),99);
+    var ul=g('ms-lines');ul.textContent='';
+    mest={line:'',total:0};
+    if(q>0){
+      mest={line:'名刺印刷 '+q+'枚×'+n+'種類（1種類'+yen(MEISHI[q])+'）',total:MEISHI[q]*n};
+      var li=document.createElement('li'),a=document.createElement('span'),b=document.createElement('span');
+      a.textContent=mest.line;b.textContent=yen(mest.total);li.appendChild(a);li.appendChild(b);ul.appendChild(li);
+    }
+    g('ms-total').textContent=yen(mest.total);
+  }
+
+  function calc(){
+    var kind=document.querySelector('input[name="kind"]:checked').value;
+    var lines=[];
+    if(kind==='portrait'){
+      lines.push(['ポートレート撮影（60分プラン）',10000]);
+      g('hours-row').hidden=true;g('hours-p-row').hidden=false;
+      var p=parseInt(g('hours-p').value,10)||1;
+      if(p>1){lines.push(['延長 '+(p-1)+'時間（1時間あたり6,000円）',(p-1)*6000]);}
+    }else{
+      g('hours-row').hidden=false;g('hours-p-row').hidden=true;
+      var h=parseInt(g('hours').value,10)||4;
+      lines.push(['ステージ・イベント撮影（4時間まで）',35000]);
+      if(h>4){lines.push(['延長 '+(h-4)+'時間（1時間あたり6,000円）',(h-4)*6000]);}
+    }
+    if(g('sns').checked){lines.push(['作例掲載の割引',-2000]);}
+    var total=0;lines.forEach(function(l){total+=l[1]});
+    if(total<0){total=0;}
+    est={lines:lines,total:total};
+    var ul=g('lines');ul.textContent='';
+    lines.forEach(function(l){
+      var li=document.createElement('li');
+      var a=document.createElement('span');a.textContent=l[0];
+      var b=document.createElement('span');b.textContent=(l[1]<0?'−':'')+yen(Math.abs(l[1]));
+      li.appendChild(a);li.appendChild(b);ul.appendChild(li);
+    });
+    g('total').textContent=yen(total);
+  }
+
+  function compose(){
+    var type=g('type').value;
+    var t=[];
+    t.push('【ご依頼の種類】'+type);
+    t.push('【お名前】'+g('name').value);
+    t.push('【メールアドレス】'+g('email').value);
+    t.push('【ご希望の日時・場所】'+g('when').value);
+    t.push('【ご予算】'+g('budget').value);
+    t.push('【ご依頼の内容】');
+    t.push(g('body').value);
+    if(type==='撮影'){
+      t.push('');
+      t.push('【概算見積】');
+      est.lines.forEach(function(l){t.push('・'+l[0]+'：'+(l[1]<0?'−':'')+yen(Math.abs(l[1])));});
+      t.push('合計（概算）：'+yen(est.total));
+    }
+    if((type==='写真プリント'||type==='印刷代行')&&pest.total>0){
+      t.push('');
+      t.push('【概算見積】');
+      pest.lines.forEach(function(l){t.push('・'+l[0]+'：'+yen(l[1]));});
+      t.push('合計（概算）：'+yen(pest.total)+'（送料は実費で別）');
+    }
+    if(type==='名刺印刷'&&mest.total>0){
+      t.push('');
+      t.push('【概算見積】');
+      t.push('・'+mest.line+'：'+yen(mest.total));
+      t.push('合計（概算）：'+yen(mest.total)+'（送料は実費で別）');
+    }
+    var text=t.join('\n');
+    g('message').value=text;
+    var subject='【お問い合わせ】'+type+'について';
+    g('mail').href='mailto:'+TO+'?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(text);
+  }
+
+  function update(){calc();calcPrint();calcMeishi();compose();}
+
+  ['input','change'].forEach(function(ev){document.addEventListener(ev,update);});
+
+  g('copy').addEventListener('click',function(){
+    var s=g('status');
+    var ta=g('message');
+    var fallback=function(){ta.focus();ta.select();s.textContent='自動でコピーできませんでした。選択した文面を、手動でコピーしてください。';};
+    try{
+      navigator.clipboard.writeText(ta.value).then(function(){s.textContent='文面をコピーしました。公式LINE、メール、InstagramのDMに貼り付けてお送りください。';},fallback);
+    }catch(e){fallback();}
+  });
+
+  update();
+})();
+</script>
+</body>
+</html>
