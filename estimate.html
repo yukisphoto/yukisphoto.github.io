@@ -130,6 +130,24 @@ ul.lines li{display:flex;justify-content:space-between;gap:16px}
 </div>
 <p class="note">文字印刷は、案内文や値札など、文字が中心のものが対象です。用紙はマットに限り、まとめ買いの割引はありません。写真やイラストの面積が紙の4分の1を超えるものは、写真プリントの料金です。</p>
 
+<h3 style="margin:8px 0 0;font-size:18px">ハレパネ加工・ゲタ加工（オプション）</h3>
+<p class="note">ハレパネ加工は、プリントを厚さ5mmの発泡パネルに貼る加工です。ゲタ加工は、壁から浮かせて展示できるようにする加工で、ハレパネ加工と同時のご注文に限ります。上で入力したプリントや文字印刷のうち、加工する枚数を入力してください。</p>
+<div class="size">
+<div class="name">A4：ハレパネ加工 500円、ゲタ加工 600円</div>
+<div class="inputs"><label for="pr-HA4">ハレパネ加工（枚）<input type="number" id="pr-HA4" min="0" max="999" value="0" inputmode="numeric"></label>
+<label for="pr-GA4">ゲタ加工（枚）<input type="number" id="pr-GA4" min="0" max="999" value="0" inputmode="numeric"></label></div>
+</div>
+<div class="size">
+<div class="name">A3：ハレパネ加工 1,000円、ゲタ加工 1,100円</div>
+<div class="inputs"><label for="pr-HA3">ハレパネ加工（枚）<input type="number" id="pr-HA3" min="0" max="999" value="0" inputmode="numeric"></label>
+<label for="pr-GA3">ゲタ加工（枚）<input type="number" id="pr-GA3" min="0" max="999" value="0" inputmode="numeric"></label></div>
+</div>
+<div class="size">
+<div class="name">A3ノビ：ハレパネ加工 1,400円、ゲタ加工 1,500円</div>
+<div class="inputs"><label for="pr-HA3N">ハレパネ加工（枚）<input type="number" id="pr-HA3N" min="0" max="999" value="0" inputmode="numeric"></label>
+<label for="pr-GA3N">ゲタ加工（枚）<input type="number" id="pr-GA3N" min="0" max="999" value="0" inputmode="numeric"></label></div>
+</div>
+
 <div class="size">
 <div class="name">用紙の見本（L判の半分・89×64mm）：同じ写真1枚を、マット、半光沢、光沢で印刷した3枚セットで200円</div>
 <div class="inputs"><label for="pr-S">見本（写真の枚数＝セット数）<input type="number" id="pr-S" min="0" max="999" value="0" inputmode="numeric"></label></div>
@@ -139,6 +157,7 @@ ul.lines li{display:flex;justify-content:space-between;gap:16px}
 <ul class="lines" id="pr-lines"></ul>
 <div>概算の合計　<span class="total" id="pr-total">0円</span></div>
 </div>
+<p id="pr-warn" role="status" style="margin:0;color:#a11212;font-weight:700"></p>
 <p class="note" id="pr-note">送料は実費で、別にいただきます。額装は、ご相談ください。</p>
 </section>
 
@@ -229,6 +248,16 @@ ul.lines li{display:flex;justify-content:space-between;gap:16px}
       var q=num('pr-'+s[0]);
       if(q>0){lines.push(['文字印刷 '+s[1]+' '+q+'枚（1枚'+yen(s[2])+'）',q*s[2]]);}
     });
+    var over=[],panel=0;
+    [['A4','A4',500,600,num('pr-A4')+num('pr-T4')],['A3','A3',1000,1100,num('pr-A3')+num('pr-T3')],['A3N','A3ノビ',1400,1500,num('pr-A3N')]].forEach(function(s){
+      var hq=num('pr-H'+s[0]),gq=num('pr-G'+s[0]);
+      if(hq>s[4]){over.push(s[1]+'のハレパネ加工の枚数が、印刷の枚数（'+s[4]+'枚）を超えています。');hq=s[4];}
+      if(gq>hq){over.push(s[1]+'のゲタ加工の枚数が、ハレパネ加工の枚数（'+hq+'枚）を超えています。');gq=hq;}
+      if(hq>0){panel+=hq;lines.push(['ハレパネ加工 '+s[1]+' '+hq+'枚（1枚'+yen(s[2])+'）',hq*s[2]]);}
+      if(gq>0){lines.push(['ゲタ加工 '+s[1]+' '+gq+'枚（1枚'+yen(s[3])+'）',gq*s[3]]);}
+    });
+    if(panel>0){lines.push(['梱包料（ハレパネ加工品、1件につき）',500]);}
+    g('pr-warn').textContent=over.length?over.join('')+'超えた分は、合計に含めていません。':'';
     var sq=num('pr-S');
     if(sq>0){lines.push(['用紙の見本（L判の半分・マット／半光沢／光沢の3枚セット） '+sq+'セット（1セット'+yen(200)+'）',sq*200]);}
     lines.forEach(function(l){total+=l[1];});
