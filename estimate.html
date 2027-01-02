@@ -121,6 +121,16 @@ ul.lines li{display:flex;justify-content:space-between;gap:16px}
 </div>
 
 <div class="size">
+<div class="name">文字印刷 A4（210×297mm）：330円</div>
+<div class="inputs"><label for="pr-T4">文字印刷（枚）<input type="number" id="pr-T4" min="0" max="999" value="0" inputmode="numeric"></label></div>
+</div>
+<div class="size">
+<div class="name">文字印刷 A3（297×420mm）：510円</div>
+<div class="inputs"><label for="pr-T3">文字印刷（枚）<input type="number" id="pr-T3" min="0" max="999" value="0" inputmode="numeric"></label></div>
+</div>
+<p class="note">文字印刷は、案内文や値札など、文字が中心のものが対象です。用紙はマットに限り、まとめ買いの割引はありません。写真やイラストの面積が紙の4分の1を超えるものは、写真プリントの料金です。</p>
+
+<div class="size">
 <div class="name">用紙の見本（L判の半分・89×64mm）：同じ写真1枚を、マット、半光沢、光沢で印刷した3枚セットで200円</div>
 <div class="inputs"><label for="pr-S">見本（写真の枚数＝セット数）<input type="number" id="pr-S" min="0" max="999" value="0" inputmode="numeric"></label></div>
 </div>
@@ -214,6 +224,10 @@ ul.lines li{display:flex;justify-content:space-between;gap:16px}
         if(q>=100){bulk=true;}
         lines.push([s[1]+'プリント '+q+'枚（1枚'+yen(unit)+(off?'、'+off+'％引き':'')+'）',q*unit]);
       }
+    });
+    [['T4','A4',330],['T3','A3',510]].forEach(function(s){
+      var q=num('pr-'+s[0]);
+      if(q>0){lines.push(['文字印刷 '+s[1]+' '+q+'枚（1枚'+yen(s[2])+'）',q*s[2]]);}
     });
     var sq=num('pr-S');
     if(sq>0){lines.push(['用紙の見本（L判の半分・マット／半光沢／光沢の3枚セット） '+sq+'セット（1セット'+yen(200)+'）',sq*200]);}
