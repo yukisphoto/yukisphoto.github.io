@@ -148,10 +148,6 @@ ul.lines li{display:flex;justify-content:space-between;gap:16px}
 <label for="pr-GA3N">ゲタ加工（枚）<input type="number" id="pr-GA3N" min="0" max="999" value="0" inputmode="numeric"></label></div>
 </div>
 
-<div class="size">
-<div class="name">用紙の見本（L判の半分・89×64mm）：同じ写真1枚を、マット、半光沢、光沢で印刷した3枚セットで200円</div>
-<div class="inputs"><label for="pr-S">見本（写真の枚数＝セット数）<input type="number" id="pr-S" min="0" max="999" value="0" inputmode="numeric"></label></div>
-</div>
 
 <div role="status" aria-live="polite" style="display:flex;flex-direction:column;gap:8px;border-top:2px solid var(--ink);padding-top:16px">
 <ul class="lines" id="pr-lines"></ul>
@@ -258,8 +254,6 @@ ul.lines li{display:flex;justify-content:space-between;gap:16px}
     });
     if(panel>0){lines.push(['梱包料（ハレパネ加工品、1件につき）',300]);}
     g('pr-warn').textContent=over.length?over.join('')+'超えた分は、合計に含めていません。':'';
-    var sq=num('pr-S');
-    if(sq>0){lines.push(['用紙の見本（L判の半分・マット／半光沢／光沢の3枚セット） '+sq+'セット（1セット'+yen(200)+'）',sq*200]);}
     lines.forEach(function(l){total+=l[1];});
     pest={lines:lines,total:total};
     var ul=g('pr-lines');ul.textContent='';
