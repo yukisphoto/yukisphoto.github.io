@@ -256,7 +256,7 @@ ul.lines li{display:flex;justify-content:space-between;gap:16px}
       if(hq>0){panel+=hq;lines.push(['ハレパネ加工 '+s[1]+' '+hq+'枚（1枚'+yen(s[2])+'）',hq*s[2]]);}
       if(gq>0){lines.push(['ゲタ加工 '+s[1]+' '+gq+'枚（1枚'+yen(s[3])+'）',gq*s[3]]);}
     });
-    if(panel>0){lines.push(['梱包料（ハレパネ加工品、1件につき）',500]);}
+    if(panel>0){lines.push(['梱包料（ハレパネ加工品、1件につき）',300]);}
     g('pr-warn').textContent=over.length?over.join('')+'超えた分は、合計に含めていません。':'';
     var sq=num('pr-S');
     if(sq>0){lines.push(['用紙の見本（L判の半分・マット／半光沢／光沢の3枚セット） '+sq+'セット（1セット'+yen(200)+'）',sq*200]);}
